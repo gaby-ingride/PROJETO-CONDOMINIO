@@ -1,0 +1,2 @@
+class AdministradorsController < ApplicationController
+end

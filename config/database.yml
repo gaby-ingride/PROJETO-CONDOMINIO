@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql      # ← aqui diz ao Rails para usar PostgreSQL
+  encoding: unicode
+  pool: 5                  # máximo de conexões simultâneas ao banco
+  host: localhost
+  port: 5432
+  username: postgres       
+  password: sua_senha     
+ 
+development:
+  <<: *default
+  database: condominio_development   # banco usado no ambiente de desenvolvimento
+ 
+test:
+  <<: *default
+  database: condominio_test          # banco separado para rodar os testes
+ 
+production:
+  <<: *default
+  database: condominio_production
+  username: <%= ENV["DATABASE_USERNAME"] %>   # variáveis de ambiente em produção
+  password: <%= ENV["DATABASE_PASSWORD"] %>

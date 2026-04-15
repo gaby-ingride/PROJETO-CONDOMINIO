@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  identificacao: MyString
+  qts_andares: 1
+  apts_por_andar: 1
+
+two:
+  identificacao: MyString
+  qts_andares: 1
+  apts_por_andar: 1
