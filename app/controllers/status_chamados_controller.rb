@@ -1,0 +1,2 @@
+class StatusChamadosController < ApplicationController
+end
