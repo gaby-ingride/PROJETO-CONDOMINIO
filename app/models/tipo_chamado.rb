@@ -1,5 +1,8 @@
 class TipoChamado < ApplicationRecord
   has_many :chamados
+  has_many :colaborador_tipo_chamados, dependent: :destroy
+ 
+  has_many :colaboradores, through: :colaborador_tipo_chamados, source: :user
  
   validates :titulo,    presence: true, uniqueness: true
   validates :sla_horas, presence: true, numericality: { greater_than: 0 }

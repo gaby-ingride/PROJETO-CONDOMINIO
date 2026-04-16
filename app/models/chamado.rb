@@ -6,7 +6,7 @@ class Chamado < ApplicationRecord
   belongs_to :status_chamado
  
   has_many :comentarios,      dependent: :destroy
-  has_many :anexos,           dependent: :destroy
+  has_many :anexos, as: :anexavel, dependent: :destroy
   has_many :historico_status, dependent: :destroy
  
   validates :descricao, presence: true

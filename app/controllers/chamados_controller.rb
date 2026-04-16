@@ -35,14 +35,19 @@ class ChamadosController < ApplicationController
   end
  
   def alterar_status
-    @chamado    = Chamado.find(params[:id])
-    novo_status = StatusChamado.find(params[:status_chamado_id])
+  @chamado    = Chamado.find(params[:id])
+  novo_status = StatusChamado.find(params[:status_chamado_id])
  
-    @chamado.alterar_status!(novo_status, current_user, observacao: params[:observacao])
-    redirect_to @chamado, notice: "Status atualizado com sucesso!"
-  rescue => e
-    redirect_to @chamado, alert: e.message
+  if current_user.colaborador? && !current_user.acessa_chamado?(@chamado)
+    redirect_to chamados_path, alert: "Você não tem acesso a este chamado."
+    return
   end
+ 
+  @chamado.alterar_status!(novo_status, current_user, observacao: params[:observacao])
+  redirect_to @chamado, notice: "Status atualizado com sucesso!"
+rescue => e
+  redirect_to @chamado, alert: e.message
+end
  
   private
 

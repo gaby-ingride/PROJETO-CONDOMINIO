@@ -2,6 +2,8 @@ class Comentario < ApplicationRecord
   belongs_to :chamado
   belongs_to :user
  
+  has_many :anexos, as: :anexavel, dependent: :destroy
+  
   validates :conteudo, presence: true
   validate  :usuario_pode_comentar
  
